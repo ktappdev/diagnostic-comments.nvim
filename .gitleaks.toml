@@ -1,0 +1,18 @@
+title = "ktappdev hardening base config"
+
+# Use gitleaks' default rule set, then allowlist the known recurring false-positive sources.
+# See fp-ignore.md for rationale and the running list.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Doc dumps, chatbot transcripts, and agent inboxes are recurring false-positive sources (not credentials)"
+paths = [
+  '''(^|/)llms-full\.txt$''',
+  '''(^|/)pocketbase-go\.txt$''',
+  '''(^|/)\.picode/''',
+]
+
+# NOTE: Do NOT add regex allowlists for real provider prefixes (ghp_, AKIA, xox, sk_live).
+# If a single known placeholder causes noise, prefer path/regex allowlists scoped to the
+# exact file plus a comment explaining why, rather than blanket rule suppression.

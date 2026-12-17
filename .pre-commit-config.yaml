@@ -1,0 +1,11 @@
+# Hardening kit — staged by neo (Phase 5 prep). Do NOT apply/edit repos until coordinator
+# authorizes Phase 4. Pinned to the gitleaks version already used in the audit (v8.30.1).
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: gitleaks (secret scan, redacted)
+        args: ["--redact", "--verbose"]
+        # Runs gitleaks on staged content; `--redact` keeps secret values out of logs.
+        # If the repo carries a .gitleaks.toml (see fp-ignore.md), gitleaks auto-discovers it.
